@@ -59,6 +59,17 @@ function Definitions(const Path, Text: string; Line, Character: Integer;
 function TypeDefinitions(const Path, Text: string; Line, Character: Integer;
   WaitMs: Cardinal = 30000): TArray<TImplTarget>;
 
+type
+  // the same for a .delf file, answered by Delf's DelfIDE from what delfc told it: a name's type
+  // there is often inferred, which this index can't see (the user, 6 Dec: right-click on Top, its
+  // type inferred, no Go to Type Definition). Line, Character as above
+  TDelfTypeDefinitions = reference to function(const Path, Text: string;
+    Line, Character: Integer): TArray<TImplTarget>;
+
+var
+  // set by DelfIDE while it's installed; nil otherwise
+  DelfTypeDefinitions: TDelfTypeDefinitions;
+
 // how many overloads the method or routine declared at Line (from 1), Col (from 0) of the file at
 // Path has, itself included: a routine's in its own unit only; 0 when none is declared there
 function Overloads(const Path: string; Line, Col: Integer): Integer;

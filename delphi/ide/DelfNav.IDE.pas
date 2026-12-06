@@ -822,7 +822,12 @@ begin
   const Ch = Length(TEncoding.UTF8.GetString(LineBytes, 0, Min(Max(CP.CharIndex, 0), Length(LineBytes))));
   case Kind of
     akDeclaration:    Result := Definitions(FileName, Text, CP.Line - 1, Ch, WaitMs);
-    akTypeDefinition: Result := TypeDefinitions(FileName, Text, CP.Line - 1, Ch, WaitMs);
+    akTypeDefinition:
+      // a .delf file's from delfc, through DelfIDE: its types are often inferred (6 Dec)
+      if FileName.ToLower.EndsWith('.delf') and Assigned(DelfTypeDefinitions) then
+        Result := DelfTypeDefinitions(FileName, Text, CP.Line - 1, Ch)
+      else
+        Result := TypeDefinitions(FileName, Text, CP.Line - 1, Ch, WaitMs);
     akReferences:
     begin
       // the other files open in the editor, as it has them, not as saved
