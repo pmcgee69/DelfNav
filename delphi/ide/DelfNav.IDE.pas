@@ -821,7 +821,15 @@ begin
   const LineBytes = TEncoding.UTF8.GetBytes(Lines[CP.Line - 1]);
   const Ch = Length(TEncoding.UTF8.GetString(LineBytes, 0, Min(Max(CP.CharIndex, 0), Length(LineBytes))));
   case Kind of
-    akDeclaration:    Result := Definitions(FileName, Text, CP.Line - 1, Ch, WaitMs);
+    akDeclaration:
+    begin
+      // a .delf file's from delfc first, through DelfIDE (6 Dec); this index when it has none
+      Result := nil;
+      if FileName.ToLower.EndsWith('.delf') and Assigned(DelfDeclarations) then
+        Result := DelfDeclarations(FileName, Text, CP.Line - 1, Ch);
+      if Result = nil then
+        Result := Definitions(FileName, Text, CP.Line - 1, Ch, WaitMs);
+    end;
     akTypeDefinition:
       // a .delf file's from delfc, through DelfIDE: its types are often inferred (6 Dec)
       if FileName.ToLower.EndsWith('.delf') and Assigned(DelfTypeDefinitions) then

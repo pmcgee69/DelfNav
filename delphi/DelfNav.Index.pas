@@ -69,6 +69,10 @@ type
 var
   // set by DelfIDE while it's installed; nil otherwise
   DelfTypeDefinitions: TDelfTypeDefinitions;
+  // and where the name itself is declared, for Find Declaration: a UFCS call like Data.Counts is
+  // a member to this index, which reads the file as Delphi (the user, 6 Dec: "not getting goto
+  // decl etc on counts"). Same shape; nil without DelfIDE
+  DelfDeclarations: TDelfTypeDefinitions;
 
 // how many overloads the method or routine declared at Line (from 1), Col (from 0) of the file at
 // Path has, itself included: a routine's in its own unit only; 0 when none is declared there
